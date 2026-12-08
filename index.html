@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f766e">
+<title>Mis finanzas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Pantalla de bloqueo -->
+<section id="lock" class="lock">
+  <div class="lock-card">
+    <div class="logo">€</div>
+    <h1>Mis finanzas</h1>
+    <form id="form-crear" class="hidden" autocomplete="off">
+      <p class="muted">Primera vez en este aparato. Crea tu contraseña: con ella se cifran tus datos. Nadie más la ve y no se guarda en ningún sitio.</p>
+      <label>Nueva contraseña<input type="password" id="pw-new1" minlength="8" required autocomplete="new-password"></label>
+      <label>Repite la contraseña<input type="password" id="pw-new2" minlength="8" required autocomplete="new-password"></label>
+      <p class="muted small">Mínimo 8 caracteres. Si la olvidas no se puede recuperar: guarda copias (Ajustes).</p>
+      <button class="btn primary" type="submit">Crear y entrar</button>
+      <p class="muted small">¿Ya usas la app en otro aparato? Entra y luego en Ajustes &gt; "Cargar copia cifrada".</p>
+    </form>
+    <form id="form-entrar" class="hidden" autocomplete="off">
+      <label>Contraseña<input type="password" id="pw" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+    <p id="lock-msg" class="error"></p>
+  </div>
+</section>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand">€ Mis finanzas</div>
+    <nav id="nav" class="nav">
+      <button data-tab="inicio" class="active">🏠<span>Inicio</span></button>
+      <button data-tab="movs">🧾<span>Movimientos</span></button>
+      <button data-tab="fijos">🔁<span>Fijos</span></button>
+      <button data-tab="cuentas">🏦<span>Cuentas</span></button>
+      <button data-tab="registros">📈<span>Registros</span></button>
+      <button data-tab="ajustes">⚙️<span>Ajustes</span></button>
+    </nav>
+    <button id="btn-lock" class="btn ghost" title="Bloquear">🔒</button>
+  </header>
+  <main id="main"></main>
+  <button id="fab" class="fab" title="Apuntar">＋</button>
+</div>
+
+<!-- Diálogo -->
+<dialog id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
